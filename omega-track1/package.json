@@ -1,0 +1,15 @@
+{
+  "name": "omega-track1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.15.3"
+  }
+}
