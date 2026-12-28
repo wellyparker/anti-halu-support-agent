@@ -1,0 +1,7 @@
+run: workflow_run_35fed10e-5c6a-41e5-9c46-915f7ff690b4
+status: waiting (first 3 of 5 tickets sorted, then stopped)
+resume with: node sorter.mjs resume workflow_run_35fed10e-5c6a-41e5-9c46-915f7ff690b4
+status: succeeded
+sorted 5 tickets -> sorted.json
+{"shipping":1,"billing":1,"account":1,"human-review":1,"product":1}
+PASS: new task, stopped halfway, resumed in a new process, finished with no ticket lost.
