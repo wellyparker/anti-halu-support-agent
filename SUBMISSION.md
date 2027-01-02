@@ -10,7 +10,7 @@
 - Build an AI agent for one of six problem statements; Customer Support =
   agents resolving customer issues and improving over time.
 - Every submission must use Future AGI to evaluate, guard, or observe.
-  This project: 120-scenario trap evaluation + `futureagi_export.jsonl`
+  This project: 180-scenario trap evaluation + `futureagi_export.jsonl`
   rows for Future AGI Evaluate; injection guardrail in-agent.
 - Future AGI Developer tier: $0/mo, free forever, hard-capped, no credit
   card (futureagi.com/pricing). Local open-source SDK evals unlimited $0.
@@ -25,7 +25,7 @@ Every factual claim carries a source id. Unknown questions get an honest
 "I don't know" plus human escalation instead of an invented answer, and
 prompt-injection traps are refused. We prove reliability with 120 trap
 scenarios (known facts, unknowns, injection, false premises, mixed
-language): 120/120 passed, zero hallucinated answers, exported for
+language): 180/180 passed, zero hallucinated answers, exported for
 Future AGI evaluation.
 
 ## Remaining taps for tomi (free)
@@ -57,3 +57,35 @@ Future AGI evaluation.
   tersimpan wellyparker, akun Future AGI Developer $0 + upload export,
   submit Spaces — ketiganya butuh sesi browser login.
 - Deadline submit Spaces: 8 Jan 2027 01:29 WIB.
+
+## Update 2 Jan 2027 (deadline extended to 15 Jan 2027)
+- Organizer email 1 Jan 2027: submission deadline extended to 15 Jan 2027;
+  Round 1 mentoring/elimination 16-17 Jan 2027, winners 23 Jan 2027.
+  Existing eligible Track 1 submission may be improved until then.
+- Trap evaluation expanded 120 -> 180 scenarios (policy-over-product,
+  unknown attributes, account-specific, credential traps, multi-product,
+  product-form mismatch): 180/180 passed, 0 hallucinated answers.
+- Future AGI local SDK eval re-run on the 180 exported rows
+  (agent-learning-kit 0.3.8, contains metric, no API key): 180/180.
+- Agent routing hardened (policy intent before product, unknown-attribute
+  and account-specific escalation, wider ID+EN injection guard, decision
+  field); demo UI XSS fixed (textContent) and request size capped.
+- 12 unit tests pass. Omega Track 1 ticket sorter remains in omega-track1/.
+
+## Description (paste-ready, updated 2 Jan 2027)
+Track 1 — Best agent for a real job, built on Omega (@future-agi/omega-core).
+Anti-Halu Ticket Sorter does the boring real job of sorting a batch of
+customer-support tickets (Indonesian + English) into billing, shipping,
+account, product and complaint queues, with priority and a safe next action.
+Tickets with no clear signal are escalated to human review instead of
+guessed. The Omega workflow sorts the first half, parks at a wait step and
+saves the run to a file store; kill the process, resume from a new process
+with the run id, and it finishes the second half from the checkpoint without
+redoing or losing the first half. The same repo contains the Anti-Halu
+Support Agent, a bilingual agent that only answers from the shop's official
+catalog and policies with source ids, escalates unknowns and
+account-specific questions, and refuses prompt injection. Reliability is
+proven, not claimed: 180 trap scenarios (known facts, unknowns, injection,
+false premises, unknown attributes, credential traps, mixed language),
+180/180 passed, zero hallucinated answers, exported and re-scored 180/180
+with the Future AGI local SDK evaluator. Runs free — no API key, no card.

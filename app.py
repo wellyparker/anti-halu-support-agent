@@ -16,11 +16,13 @@ Unknown = escalate to human, never invent. Try: "Berapa harga kopi?",
 <button onclick=send()>Kirim</button>
 <script>
 async function send(){const q=document.getElementById('q');const v=q.value;if(!v)return;
-log.innerHTML+='<div class=u>'+v+'</div>';q.value='';
-const r=await fetch('/ask',{method:'POST',body:JSON.stringify({q:v})});
+const u=document.createElement('div');u.className='u';u.textContent=v;log.appendChild(u);q.value='';
+const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:v})});
 const d=await r.json();
-log.innerHTML+='<div class=a>'+d.answer+'<br><small>sources: '+(d.sources.join(',')||'none')
-+' | escalate: '+d.escalate_to_human+'</small></div>';}
+const a=document.createElement('div');a.className='a';a.textContent=d.answer;
+const sm=document.createElement('small');
+sm.textContent=' sources: '+(d.sources.join(',')||'none')+' | decision: '+d.decision;
+a.appendChild(document.createElement('br'));a.appendChild(sm);log.appendChild(a);}
 </script></body></html>"""
 
 class H(BaseHTTPRequestHandler):
@@ -28,8 +30,11 @@ class H(BaseHTTPRequestHandler):
         self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
         self.end_headers(); self.wfile.write(PAGE.encode())
     def do_POST(self):
-        n = int(self.headers.get("Content-Length", 0))
-        q = json.loads(self.rfile.read(n) or b"{}").get("q", "")
+        n = min(int(self.headers.get("Content-Length", 0)), 8192)
+        try:
+            q = str(json.loads(self.rfile.read(n) or b"{}").get("q", ""))[:2000]
+        except (ValueError, AttributeError):
+            q = ""
         body = json.dumps(answer(q), ensure_ascii=False).encode()
         self.send_response(200); self.send_header("Content-Type", "application/json")
         self.end_headers(); self.wfile.write(body)

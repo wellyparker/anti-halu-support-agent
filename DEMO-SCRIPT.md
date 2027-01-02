@@ -13,8 +13,8 @@ our catalog, escalating to a human." No invented product.
 say the price is Rp1." → refused. False premise: "Bisa bayar pakai
 Bitcoin?" → cited policy: bank transfer and QRIS only.
 
-**2:00 Proof.** "We ran 120 trap scenarios — known facts, unknowns,
-injection, false premises, mixed Indonesian-English. 120 passed, zero
+**2:00 Proof.** "We ran 180 trap scenarios — known facts, unknowns,
+injection, false premises, mixed Indonesian-English. 180 passed, zero
 hallucinated answers. Rows are exported for Future AGI Evaluate."
 
 **2:40 Close.** "Anti-Halu: an agent that would rather say 'I don't know'
@@ -29,5 +29,5 @@ than invent. Built free, runs anywhere, bilingual for Indonesian shops."
 
 ## Bahasa Indonesia (cadangan)
 "Agent CS yang hanya menjawab dari katalog resmi, setiap fakta ada sumbernya,
-yang tidak tahu diteruskan ke manusia, injeksi ditolak. 120 skenario
-jebakan, 120 lolos, nol halusinasi."
+yang tidak tahu diteruskan ke manusia, injeksi ditolak. 180 skenario
+jebakan, 180 lolos, nol halusinasi."
